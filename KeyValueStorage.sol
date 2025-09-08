@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-/// @title Key-Value Storage Utility for Developers
-/// @notice Simple contract that allows storing and retrieving string key-value pairs
+//keyValueStorage func
 contract KeyValueStorage {
     // Owner of the contract (optional for restricted updates)
     address public owner;
@@ -17,23 +16,21 @@ contract KeyValueStorage {
         owner = msg.sender;
     }
 
-    /// @notice Set value for a given key
-    /// @param key The key to store
-    /// @param value The value to store
+    /// Set value for a given key
+   
     function setValue(string calldata key, string calldata value) public {
         data[key] = value;
         emit ValueUpdated(key, value);
     }
 
-    /// @notice Get value for a given key
-    /// @param key The key to retrieve
-    /// @return value The value stored
+    //Get value for a given key
+    
     function getValue(string calldata key) public view returns (string memory value) {
         return data[key];
     }
 
-    /// @notice Delete a key-value pair
-    /// @param key The key to delete
+    ///  Delete a key-value pair
+    
     function deleteValue(string calldata key) public {
         delete data[key];
         emit ValueUpdated(key, "");
